@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Chicago Bulls – Gestor do Time</title>
+<meta name="claude:search" content="Painel de técnico para um RPG de vôlei: escalação de quadra e banco, PV e PE, habilidades, descansos curto, médio e longo, tempo técnico e intervalo entre sets, e uso de habilidades que desconta PE e PV dos jogadores do Chicago Bulls.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f2ee;--pn:#fff;--in:#f1ede8;--tx:#15171c;--mu:#6b7280;--bd:#e7e1da;--ac:#d4142f;--ac2:#ff6b35;--ok:#0f9d58;--okb:#dff5e8;--wa:#b45309;--wab:#fff0d6;--sh:0 1px 2px rgba(20,16,12,.06),0 6px 18px rgba(20,16,12,.06);--r:20px;--bl:#2f6bff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d12;--pn:#141821;--in:#1d2330;--tx:#f3f4f6;--mu:#9aa3b2;--bd:#252c3a;--ac:#ff3b57;--ac2:#ff7a45;--bl:#7aa5ff;--ok:#34d399;--okb:#0f2f26;--wa:#fbbf24;--wab:#3a2c0c;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0d12;--pn:#141821;--in:#1d2330;--tx:#f3f4f6;--mu:#9aa3b2;--bd:#252c3a;--ac:#ff3b57;--ac2:#ff7a45;--bl:#7aa5ff;--ok:#34d399;--okb:#0f2f26;--wa:#fbbf24;--wab:#3a2c0c;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0 auto;max-width:980px;padding:12px 12px calc(104px + env(safe-area-inset-bottom,0px));color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(700px 360px at 85% -80px,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+button{font:inherit;font-weight:600;color:var(--tx);cursor:pointer;border:0;background:var(--in);border-radius:14px;padding:10px 14px;min-height:44px;transition:transform .08s,filter .15s}
+button:active{transform:scale(.97)}button:disabled{opacity:.4}@media(hover:hover){button:hover{filter:brightness(.96)}}
+input[type=number],input[type=text],textarea{font:inherit;color:var(--tx);background:var(--in);border:1.5px solid var(--bd);border-radius:12px;padding:9px;min-width:0}
+input[type=number]{width:72px}textarea{width:100%;min-height:200px;font-size:14px;padding:12px;border-radius:16px}
+input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:transparent}
+small{color:var(--mu);display:block;font-size:13px}
+.hd{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 18px;margin-bottom:12px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#a60f27 0%,#d4142f 45%,#ff6b35 100%);box-shadow:0 10px 28px -10px rgba(212,20,47,.6)}
+.hd::after{content:"";position:absolute;right:-34px;top:-56px;width:180px;height:180px;border-radius:50%;border:26px solid rgba(255,255,255,.1);pointer-events:none}
+.hd>div{position:relative;z-index:1}.hd h1{margin:0;font-size:22px;font-weight:800;letter-spacing:.2px}
+.hd small{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;font-size:13px;font-weight:600}
+.hd button{background:rgba(255,255,255,.2);color:#fff}.hd .nx{background:#fff;color:#b10f28;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);width:min(calc(100% - 16px),560px);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:2px;padding:6px;border-radius:24px;background:color-mix(in srgb,var(--pn) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.tabs button{flex:1;min-height:0;background:none;color:var(--mu);border-radius:18px;padding:7px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button span{font-size:20px;line-height:1}
+.tabs .on{color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 4px 12px -2px color-mix(in srgb,var(--ac) 60%,transparent)}
+.pn,.c{background:var(--pn);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin:0 0 12px;box-shadow:var(--sh)}
+.pn h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:17px;font-weight:800}
+.pn h2::before{content:"";width:5px;height:18px;border-radius:3px;background:linear-gradient(var(--ac),var(--ac2))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:99px;padding:8px 16px;min-height:40px;border:1.5px solid var(--bd);background:var(--pn)}
+.chip.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.pr{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:11px 10px;border-radius:16px;cursor:pointer;transition:background .15s}
+.pr b{font-size:16.5px}.pr.on{background:color-mix(in srgb,var(--ac) 10%,var(--pn));box-shadow:inset 0 0 0 2px var(--ac)}
+.ci{width:24px;height:24px;border-radius:50%;border:2px solid var(--bd);display:grid;place-items:center;font-size:14px;color:#fff}
+.pr.on .ci{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent}.pr.on .ci::after{content:"✓";font-weight:800}
+.bd{font-size:11.5px;font-weight:800;letter-spacing:.4px;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.bd.q{background:var(--okb);color:var(--ok)}.bd.b{background:var(--in);color:var(--mu)}.bd.r{background:var(--wab);color:var(--wa)}
+.act{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;background:linear-gradient(to bottom,transparent,var(--bg) 30%)}
+.act button{flex:1;min-width:120px}
+.pri{background:linear-gradient(135deg,var(--ac),var(--ac2))!important;color:#fff!important;font-weight:800;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--ac) 70%,transparent)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.c{position:relative;overflow:hidden;margin:0;padding-top:19px}
+.c::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--bd)}
+.c.q::before{background:linear-gradient(90deg,var(--ok),#7be0a8)}.c.r::before{background:linear-gradient(90deg,var(--wa),#ffc55c)}
+.h{display:flex;justify-content:space-between;align-items:center;gap:8px}.h b{font-size:18px;font-weight:800}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0}.row b{width:28px;font-size:13px;color:var(--mu);font-weight:800}
+.tr{flex:1;height:12px;background:var(--in);border-radius:99px;overflow:hidden}.tr i{display:block;height:100%;border-radius:99px;transition:width .3s}
+.row span{min-width:58px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.row button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;font-size:18px}
+.ab{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ab button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;font-size:14px;line-height:1.2;padding:11px 12px;border-radius:14px;box-shadow:inset 3px 0 0 var(--ac)}
+.ab b{color:var(--tx)}.ab small{text-align:right}
+.st{display:flex;gap:6px;margin-top:10px}.st button{flex:1;min-height:38px;font-size:13px;padding:6px 2px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.rg button{text-align:left;padding:12px}
+.pa{margin:8px 0}.pa>b{font-size:15px}
+.ae{display:grid;grid-template-columns:1fr 72px;gap:6px;margin:10px 0}.ae b{grid-column:1/-1;font-size:15px}
+.rs{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--pn);border:1px solid var(--bd);border-left:6px solid var(--bd);border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:var(--sh)}
+.rs.ok{border-left-color:var(--ok)}.rs.bad{border-left-color:var(--ac)}.tot{font-size:30px;font-weight:800;color:var(--ac)}
+.av{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);font-weight:700;border-radius:10px;padding:6px 10px;margin:6px 0;font-size:14px}
+#log div{padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mu);font-size:14px;padding:8px 0;font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14171d;color:#fff;padding:11px 16px;border-radius:14px;display:none;z-index:9;max-width:92%;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+select{font:inherit;color:var(--tx);background:var(--in);border:1.5px solid var(--bd);border-radius:12px;padding:9px;min-width:0;flex:1}
+.bar input[type=text]{flex:1}label{color:var(--mu);font-size:14px}
+.die{display:inline-block;min-width:30px;text-align:center;padding:3px 7px;margin:2px;border-radius:8px;background:var(--in);font-weight:800}
+.die.x{opacity:.35;text-decoration:line-through}.die.c{background:var(--okb);color:var(--ok)}.die.f{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+</style></head><body>
+<div class="hd"><div><h1 id="tm">🏐 Chicago Bulls</h1><small id="rd"></small></div>
+<div><button class="nx" data-a="next">Próximo round</button> <button data-a="undo">↩</button></div></div>
+<div class="tabs" id="tb"></div><div id="v"></div><div id="toast"></div>
+
+<script>
+const AT=["FOR","AGI","RES","TEC","INT"];
+const NA=[["Ataque básico",1],["Bloqueio básico",1],["Recepção básica",1],["Defesa básica",1],["Levantamento básico",1],["Saque básico",1],["Salto básico",1]];
+const R=[
+["Lucas Moreira","Taiga Kagami","Distribuidor","Levantador",10,40,34,[3,4,3,18,4],[-1,-1,-1,4,-1],[["Levantamento Perfeito","+3 Levantamento",2],["Levantamento de Costas","+2 Levantamento",2],["Distribuição Imprevisível","Vantagem em Levantamento",2],["Passe Rápido","+2 Levantamento",1],["Finta de Levantador","+2 Ataque",2],["Distribuição Precisa","+2 Trabalho em Equipe",1]]],
+["Noah Williams","Seijuro Akashi","Estrategista","Levantador",8,34,28,[2,3,3,6,16],[-2,-1,-1,0,3],[["Visão de Jogo","Vantagem em Leitura de Jogo",2],["Jogada Enganosa","-2 na defesa adversária",2],["Levantamento Surpresa","+2 Levantamento",2],["Estratégia Perfeita","+2 Posicionamento",2],["Antecipação","Vantagem em Leitura de Jogo",2]]],
+["Gabriel Costa","Rin Itoshi","Bloqueador","Central",7,36,23,[16,4,3,4,2],[3,-1,-1,-1,-2],[["Bloqueio Absoluto","+3 Bloqueio",2],["Salto Explosivo","+2 Salto",1],["Bloqueio Surpresa","Vantagem em Bloqueio",2],["Parede Defensiva","+2 Bloqueio",2]]],
+["Ethan Carter","Kaede Rukawa","Bloqueador","Central",6,35,20,[14,4,4,4,2],[3,-1,-1,-1,-2],[["Salto Explosivo","+2 Salto",1],["Bloqueio Absoluto","+3 Bloqueio",2],["Bloqueio Duplo","+2 Bloqueio",2],["Muralha Central","Vantagem em Bloqueio",2]]],
+["Mateus Silva","Shoei Barou","Atacante","Oposto",5,25,17,[14,3,3,5,2],[3,-1,-1,-1,-2],[["Ataque Potente","+2 Ataque",1],["Cortada Diagonal","+2 Ataque",2],["Ataque na Paralela","Vantagem em Ataque",2]]],
+["Dylan Brooks","Ryota Kise","Atacante","Ponteiro",4,23,14,[12,4,3,4,3],[2,-1,-1,-1,-1],[["Paralela","+2 Ataque",1],["Ataque Rápido","+2 Ataque",2],["Cortada Cruzada","+2 Ataque",2]]],
+["Rafael Oliveira","Meguru Bachira","Passador","Ponteiro",3,18,11,[2,12,3,5,3],[-2,2,-1,-1,-1],[["Recepção Perfeita","+3 Recepção",1],["Reflexo Rápido","Vantagem em Defesa",2]]],
+["Oliver Johnson","Hyoma Chigiri","Defensivo","Líbero",2,18,9,[2,11,5,3,3],[-2,2,-1,-1,-1],[["Defesa Impecável","+3 Defesa",1],["Reflexos Instintivos","Vantagem em Defesa",2]]],
+["Kai Nakamura","Yoichi Isagi","Passador","Ponteiro",1,11,5,[2,6,3,6,6],[-2,0,-1,0,0],[["Passe Preciso","+2 Recepção",1]]],
+["Bruno Almeida","Daiki Aomine","Atacante","Oposto",1,11,5,[7,4,3,5,4],[0,-1,-1,-1,-1],[["Ataque Rápido","+2 Ataque",1]]]];
+const LIM={c:3,m:2,l:1,t:1},TURN={c:2,m:5,l:6},NM={c:"curto",m:"médio",l:"longo",t:"tempo técnico"};
+const mk=(L,team)=>({team,round:1,set:1,log:[],p:L.map((r,i)=>({d:r[10]||20,n:r[0],ch:r[1],cl:r[2],po:r[3],lv:r[4],pvM:r[5],peM:r[6],pv:r[5],pe:r[6],v:r[7],m:r[8],ab:r[9],pf:r[11]||[],court:i<6,rest:null,u:{c:0,m:0,l:0,t:0},s:{atq:0,blq:0,def:0,lev:0}}))});
+const fresh=()=>mk(R,"Chicago Bulls");
+let S,H=[],tab="j";
+const sel={e:new Set(),r:new Set(),d:new Set(),j:new Set(),x:new Set()},F={j:"t",d:"t",x:"t",h:"t"},V={amt:1,dv:1,pv:6,x:0,bulk:2},RD={pfs:[],ats:[],md:"n",pe:true,sorte:false,na:-1,ab:{}},dn=n=>1+Math.floor(Math.random()*n);
+try{S=JSON.parse(localStorage.getItem("bulls2"))}catch(e){}
+if(!S||!S.p)S=fresh();if(!S.team)S.team="Chicago Bulls";
+let SV={},T="";try{SV=JSON.parse(localStorage.getItem("bullsTeams"))||{}}catch(e){}
+const $=s=>document.querySelector(s),sg=n=>n>0?"+"+n:""+n;
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)};
+const save=()=>{H.push(JSON.stringify(S));if(H.length>60)H.shift()};
+const lg=t=>{S.log.unshift(`Set ${S.set} · Round ${S.round}: ${t}`);S.log=S.log.slice(0,100)};
+const st=p=>p.rest?"r":p.court?"q":"b";
+const badge=p=>`<span class="bd ${st(p)}">${p.rest?"DESCANSO "+p.rest.left+"t":{q:"QUADRA",b:"BANCO"}[st(p)]}</span>`;
+const idx=f=>S.p.map((p,i)=>i).filter(i=>f=="t"||(f=="q"?S.p[i].court:!S.p[i].court));
+const elig=()=>idx("t").filter(i=>!S.p[i].rest);
+const row=(w,i,x="")=>{const p=S.p[i];return `<div class="pr ${sel[w].has(i)?"on":""}" data-a="sel" data-w="${w}" data-i="${i}"><span class="ci"></span><div><b>${p.n}</b><small>${p.po} · PV ${p.pv}/${p.pvM} · PE ${p.pe}/${p.peM}${x}</small></div>${badge(p)}</div>`};
+const chips=(w,o,c,a)=>`<div class="chips">${o.map(([k,l])=>`<button class="chip ${c==k?"on":""}" data-a="${a}" data-w="${w}" data-k="${k}">${l}</button>`).join("")}</div>`;
+const inp=(k,l)=>`<label>${l} <input type="number" min="0" data-in="${k}" value="${V[k]}"></label>`;
+const tools=w=>`<div class="chips"><button class="chip" data-a="all" data-w="${w}">Selecionar todos elegíveis</button><button class="chip" data-a="clr" data-w="${w}">Limpar seleção</button></div>`;
+
+function card(i){const p=S.p[i];
+const bar=(k,c)=>`<div class="row"><b>${k.toUpperCase()}</b><button data-a="adj" data-i="${i}" data-k="${k}" data-s="-1">−</button><div class="tr"><i style="width:${p[k]/p[k+"M"]*100}%;background:${c}"></i></div><button data-a="adj" data-i="${i}" data-k="${k}" data-s="1">+</button><span>${p[k]}/${p[k+"M"]}</span></div>`;
+return `<div class="c ${st(p)}"><div class="h"><b>${p.n}</b>${badge(p)}</div>
+<small>${p.po} · Nv ${p.lv} · d${p.d||20}</small>
+${bar("pv","var(--ok)")}${bar("pe","var(--bl)")}
+<div class="ab">${p.ab.map((a,j)=>`<button data-a="use" data-i="${i}" data-j="${j}" ${p.pe<a[2]?"disabled":""}><b>${a[0]} (${a[2]} PE)</b></button>`).join("")}</div>
+<details><summary>Efeitos das habilidades</summary>${p.ab.map(a=>`<small style="margin:6px 0"><b>${a[0]}:</b> ${a[1]||"sem efeito cadastrado"}</small>`).join("")}</details><details><summary>Atributos e contadores</summary><small>Toque no atributo para subir +1 no modificador (em +11 o dado evolui sozinho)</small><div class="st" style="flex-wrap:wrap">${AT.map((a,k)=>`<button data-a="mod" data-i="${i}" data-k="${k}">${a} ${sg(p.m[k])}</button>`).join("")}</div><div class="st">${[["atq","Ataques"],["blq","Bloqueios"],["def","Defesas"],["lev","Levant."]].map(([k,l])=>`<button data-a="st" data-i="${i}" data-k="${k}">${l} ${p.s[k]}</button>`).join("")}</div></details></div>`}
+
+const PM={"Acrobacia":["AGI"],"Ataque":["FOR","TEC"],"Bloqueio":["FOR","TEC"],"Defesa":["AGI","TEC"],"Levantamento":["TEC","INT"],"Recepção":["AGI","TEC"],"Saque":["FOR","TEC"],"Salto":["FOR","AGI"],"Velocidade":["AGI","RES"],"Leitura de Jogo":["INT"],"Posicionamento":["INT"],"Trabalho em Equipe":["INT"],"Concentração":["RES","INT"],"Liderança":["INT"]},PL=Object.keys(PM),norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const pfBon=(q,n)=>{const f=(q.pf||[]).find(z=>norm(z[0])==norm(n));if(f)return{v:f[2],lv:f[1],tr:1};return{v:Math.max(...(PM[n]||[]).map(k=>q.m[AT.indexOf(k)])),lv:0,tr:0}};
+const lab=()=>[...RD.pfs,...RD.ats.map(k=>AT[k])].join(" + ")||"dado puro",cur=q=>{let v=0;RD.pfs.forEach(n=>v+=pfBon(q,n).v);RD.ats.forEach(k=>v+=q.m[k]);return{v}};
+const bon=(h,pfs)=>{const sp=norm(h[3]);if(pfs.length&&sp&&!pfs.some(n=>sp.includes(norm(n))))return null;let b=0,m;const re=/\+(\d+)\s+no\s+(?:teste|resultado)(?:\s+de\s+([^.,;]*))?/gi;while(m=re.exec(h[1]||""))if(!m[2]||!pfs.length||pfs.some(n=>norm(m[2]).includes(norm(n))))b+=+m[1];return{b,v:/\bvantagem\b/i.test(h[1]||"")?1:0}};
+const abilR=i=>{const p=S.p[i];return `<div class="pa" style="padding:0 0 8px 38px"><small>d${p.d||20} · ${lab()} ${sg(cur(p).v)} · escolha as habilidades:</small>${p.ab.some((a,j)=>RD.ab[i+"."+j]&&(bon(a,RD.pfs)||{}).v)?'<div class="av">⚡ Vantagem automática: o dado será rolado em dobro</div>':""}<div class="chips">${p.ab.map((a,j)=>`<button class="chip ${RD.ab[i+"."+j]?"on":""}" data-a="rtg" data-k="${i}.${j}">${a[0]} (${a[2]} PE)</button>`).join("")||"<small>Sem habilidades cadastradas.</small>"}</div>${p.ab.map((a,j)=>RD.ab[i+"."+j]&&a[1]?`<small style="margin:4px 0"><b>${a[0]}:</b> ${a[1]}${bon(a,RD.pfs)?"":" <b>(não se aplica a "+lab()+")</b>"}</small>`:"").join("")}</div>`};
+const views={
+j:()=>`<div class="pn"><h2>Jogo</h2>${chips("j",[["q","Em quadra"],["b","Banco"],["t","Todos"]],F.j,"flt")}<div class="bar">${inp("amt","Valor por clique (+/−)")}<button data-a="reset">Reiniciar jogo</button></div></div><div class="grid">${idx(F.j).map(card).join("")}</div>`,
+e:()=>{const c=idx("q"),b=idx("b"),nc=c.filter(i=>sel.e.has(i)).length,nb=b.filter(i=>sel.e.has(i)).length;
+return `<div class="pn"><h2>Em quadra (${c.length}/6)</h2>${c.map(i=>row("e",i)).join("")}</div><div class="pn"><h2>Banco (${b.length})</h2>${b.map(i=>row("e",i)).join("")}</div>
+<div class="act"><small style="width:100%">Selecionados: ${nc} da quadra · ${nb} do banco</small><button data-a="toBench">Mandar ao banco ▼</button><button data-a="toCourt">Colocar em quadra ▲</button><button class="pri" data-a="swap">Trocar ⇅</button><button data-a="clr" data-w="e">Limpar</button></div>`},
+r:()=>{const el=elig(),rs=S.p.map((p,i)=>i).filter(i=>S.p[i].rest);
+return `<div class="pn"><h2>Aplicar descanso</h2><small>Curto, médio e longo só valem para quem está no banco (nunca em quadra). O tempo técnico é imediato e vale para qualquer jogador. Marque os jogadores e escolha o tipo.</small>
+<div class="bar">${inp("dv","DV usados (curto)")}${inp("pv","PV por DV")}</div>${tools("r")}
+${el.map(i=>{const u=S.p[i].u;return row("r",i,` · curto ${u.c}/3 · médio ${u.m}/2 · longo ${u.l}/1 · tempo técnico ${u.t||0}/1`)}).join("")||"<small>Ninguém disponível no banco. Mande jogadores ao banco na aba Quadra/Banco.</small>"}
+<div class="rg"><button class="pri" data-a="rest" data-t="c">Curto · 2 turnos<small style="color:#fde">${V.dv} DV = ${V.dv*V.pv} PV · 3x por set</small></button><button class="pri" data-a="rest" data-t="m">Médio · 5 turnos<small style="color:#fde">1/3 PE e PV (baixo) · 2x por set</small></button><button class="pri" data-a="rest" data-t="l">Longo · 6 turnos<small style="color:#fde">1/2 PE e PV (cima) · 1x por set</small></button><button class="pri" data-a="rest" data-t="t">Tempo técnico · imediato<small style="color:#fde">1/4 PE e PV (cima) · 1x por set</small></button></div></div>
+<div class="pn"><h2>Descansando agora</h2>${rs.map(i=>{const p=S.p[i];return `<div class="pr" style="cursor:default"><span></span><div><b>${p.n}</b><small>${NM[p.rest.t]} · faltam ${p.rest.left} turnos</small></div><button data-a="cancel" data-i="${i}">Cancelar</button></div>`}).join("")||"<small>Ninguém descansando.</small>"}</div>
+<div class="pn"><button data-a="set">Terminar set (Intervalo: +1/3 PE e PV e +1 DV para todos)</button><button data-a="reset" style="margin-left:6px">Reiniciar jogo</button></div>`},
+x:()=>{const vis=idx(F.x),ps=[...sel.x].filter(i=>vis.includes(i));
+return `<div class="pn"><h2>🎲 Rolagem de dados</h2><small>Selecione jogadores, atributo e habilidades. O modificador já aparece em cada atributo e no jogador.</small>${chips("x",[["q","Somente em quadra"],["t","Todos"]],F.x,"flt")}${tools("x")}${vis.map(i=>row("x",i,ps.includes(i)?` · d${S.p[i].d||20} ${lab()} ${sg(cur(S.p[i]).v)}`:"")+(sel.x.has(i)?abilR(i):"")).join("")}</div>
+<div class="pn"><h2>Proficiências e atributos</h2><small>Marque quantas quiser: os bônus de todas as marcadas se somam na rolagem. A proficiência da ficha já inclui os atributos ligados a ela, então marque um atributo junto só se quiser contá-lo de novo.</small><div class="chips">${PL.map(n=>`<button class="chip ${RD.pfs.includes(n)?"on":""}" data-a="pft" data-k="${n}">${n}${ps.length==1?" "+sg(pfBon(S.p[ps[0]],n).v):""}</button>`).join("")}</div><small style="margin-top:8px">Atributos:</small><div class="chips">${AT.map((a,k)=>`<button class="chip ${RD.ats.includes(k)?"on":""}" data-a="att" data-k="${k}">${a}${ps.length==1?" "+sg(S.p[ps[0]].m[k]):""}</button>`).join("")}</div><div class="bar"><button data-a="pfc">Limpar seleção</button></div></div>
+<div class="pn"><h2>Ação normal (vale para todos)</h2><small>Não gasta PE, gasta PV. Escolha a ação e role: o custo sai de cada jogador selecionado.</small><div class="chips">${NA.map((n,k)=>`<button class="chip ${RD.na==k?"on":""}" data-a="rna" data-k="${k}">${n[0]} (${n[1]} PV)</button>`).join("")}</div></div>
+<div class="pn"><h2>Opções</h2>${chips("x",[["n","Normal"],["v","Vantagem"],["d","Desvantagem"]],RD.md,"md")}<div class="chips"><button class="chip ${RD.pe?"on":""}" data-a="pe">Descontar PE das habilidades</button><button class="chip ${RD.sorte?"on":""}" data-a="sorte">🍀 Sorte</button></div><div class="bar">${inp("x","Modificador extra")}</div></div>
+<div class="act"><button class="pri" data-a="roll">Rolar dado (${ps.length})</button></div>
+${(S.rl||[]).map(r=>`<div class="rs ${r.n20?"ok":r.n1?"bad":""}"><div><b>${r.n} ${r.n20?"· CRÍTICO":r.n1?"· FALHA CRÍTICA":""}</b><small>${r.t}</small></div><div class="tot">${r.tot}</div></div>`).join("")}`},
+t:()=>`<div class="pn"><h2>Importar elenco</h2><small>Cole as fichas dos jogadores, uma depois da outra (cada uma começa em "FICHA DE JOGADOR"). Leio o nome, a posição, o nível, a escola (nome do time), os atributos, o PV, o PE e as habilidades (nome, ativação em PE e efeito). Cole uma ficha por vez e toque em "Adicionar ao elenco" (se o nome já existir, a ficha é atualizada). Ou cole várias e use "Importar e substituir", que troca o elenco atual e o guarda em "Elencos salvos".</small>
+<textarea id="imp" oninput="T=this.value" placeholder="Cole aqui a ficha do elenco...">${T.replace(/</g,"&lt;")}</textarea>
+<div class="act"><button class="pri" data-a="add">Adicionar ao elenco</button><button data-a="imp">Importar e substituir</button><button data-a="paste">Colar do celular</button><button data-a="clr2">Limpar texto</button></div></div>
+<div class="pn"><h2>Jogadores no elenco (${S.p.length})</h2>${S.p.map((p,i)=>`<div class="pr" style="cursor:default"><span></span><div><b>${p.n}</b><small>${p.po} · Nv ${p.lv} · PV ${p.pvM} · PE ${p.peM} · ${p.ab.length} habilidades</small></div><button data-a="rmv" data-i="${i}">✕</button></div>`).join("")||"<small>Elenco vazio.</small>"}</div>
+<div class="pn"><h2>Habilidades: custo e bônus</h2><small>Ajuste o texto do efeito e o custo de ativação em PE de cada habilidade.</small><div class="bar">${inp("bulk","PE padrão")}<button data-a="bulk">Aplicar às que estão com 0 PE</button></div>${S.p.map((p,i)=>`<details><summary>${p.n} · ${p.ab.length} habilidades</summary>${p.ab.map((a,j)=>`<div class="ae"><b>${a[0]}</b><input type="text" data-ab="${i}.${j}.1" value="${a[1]}" placeholder="efeito, ex.: +2 Ataque"><input type="number" min="0" data-ab="${i}.${j}.2" value="${a[2]}"></div>`).join("")}</details>`).join("")}</div>
+${mpPanel()}<div class="pn"><h2>Elencos salvos</h2>${Object.keys(SV).map(n=>`<div class="pr" style="cursor:default"><span></span><div><b>${n}</b><small>${SV[n].p.length} jogadores · Set ${SV[n].set}${n==S.team?" · em uso":""}</small></div><span><button data-a="load" data-k="${n}">Carregar</button> <button data-a="del" data-k="${n}">✕</button></span></div>`).join("")}<button style="margin-top:8px" data-a="deft">Restaurar Chicago Bulls original</button></div>`,
+h:()=>{const L=F.h=="d"?S.log.filter(l=>l.includes(": 🎲 ")):S.log;return `<div class="pn"><h2>📜 Registro</h2>${chips("h",[["t","Tudo"],["d","Só dados"]],F.h,"flt")}<div id="log">${L.map(l=>`<div>${l}</div>`).join("")||"<small>Nada registrado ainda.</small>"}</div></div>`}};
+const TABS=[["t","Elenco","📋"],["j","Jogo","🏐"],["e","Escalar","🔁"],["r","Descanso","💤"],["x","Dados","🎲"],["h","Log","📜"]];
+function render(){
+push();SV[S.team]=S;try{localStorage.setItem("bulls2",JSON.stringify(S));localStorage.setItem("bullsTeams",JSON.stringify(SV))}catch(e){}
+$("#tm").textContent="🏐 "+S.team;$("#rd").textContent=`Set ${S.set} · Round ${S.round} · Quadra ${idx("q").length}/6${ON?(RO?" · 👀 só leitura":" · 🟢 ao vivo"):""}`;
+$("#tb").innerHTML=TABS.map(([k,l,ic])=>`<button class="${tab==k?"on":""}" data-a="tab" data-k="${k}"><span>${ic}</span>${l}</button>`).join("");
+$("#v").innerHTML=views[tab]()}
+function parse(t){const cl=s=>s.replace(/[<>&"]/g,"").trim(),tc=s=>cl(s).toLowerCase().replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\s(De|Da|Do|Das|Dos|E)(?=\s)/g,m=>m.toLowerCase()),L=[];let team="";
+t.split(/(?=^[ \t➤]*Nome\s*:)/im).forEach(b=>{const f={},v=[10,10,10,10,10],m=[0,0,0,0,0],ab=[],pf=[];let sec="",pv=0,pe=0,hn=0,cur=null,x;
+b.split(/\r?\n/).forEach(raw=>{
+const hd=raw.match(/◆\s*(IDENTIDADE|ATRIBUTOS|STATUS|PROFICI\S*|HABILIDADES)\s*◆/i);
+if(hd){sec={I:"i",A:"a",S:"s",P:"p",H:"h"}[hd[1][0].toUpperCase()];hn=0;return}
+if(/^\s*╔/.test(raw)){hn=1;return}
+const l=raw.replace(/^[\s➤◆•*>\-–—]+/,"").trim();if(!l||/^[━═╚》─~]/.test(l))return;
+if(sec=="a"){if(x=l.match(/(?:^|[\s(])(FOR|AGI|RES|TEC|INT)\)?\s*:\s*(-?\d+)((?:\s*\(\s*[+-]?\d+\s*\))*)/i)){const k=AT.indexOf(x[1].toUpperCase()),z=x[3].match(/[+-]?\d+/g);v[k]=+x[2];m[k]=z?+z[z.length-1]:0}return}
+if(sec=="s"){if(x=l.match(/(?:^|[\s(])PV\)?\s*:\s*(\d+)(?:\s*\/\s*(\d+))?/i))pv=+(x[2]||x[1]);if(x=l.match(/(?:^|[\s(])PE\)?\s*:\s*(\d+)(?:\s*\/\s*(\d+))?/i))pe=+(x[2]||x[1]);return}
+if(sec=="p"){if(x=l.match(/^(.+?)\s*\(\s*([+-]?\d+)\s*\)(?:\s*\(\s*([+-]?\d+)\s*\))?/))pf.push([cl(x[1]),+x[2],x[3]!==undefined?+x[3]:+x[2]]);return}
+if(sec=="h"){if(hn){hn=0;const n=tc(l.replace(/^[^\p{L}\p{N}]+/u,""));if(n&&!/^ficha\s+de\s+jogador/i.test(n)){cur=[n,"",0,""];ab.push(cur)}return}
+if(cur){if(x=l.match(/^Ativa[cç][aã]o\s*:\s*(\d+)/i))cur[2]=+x[1];else if(x=l.match(/^Efeito\s*:\s*(.+)/i))cur[1]=cl(x[1]);else if(x=l.match(/^Especialidade\s*:\s*(.+)/i))cur[3]=cl(x[1])}return}
+if((sec==""||sec=="i")&&(x=l.match(/^(Nome|Idade|Personagem|Escola|Clube|Classe|N[ií]vel|Posi[cç][aã]o)\s*:\s*(.+)/i)))f[x[1].toLowerCase().replace("í","i").slice(0,3)]=x[2]});
+if(f.nom){L.push([cl(f.nom),cl(f.per||""),cl(f.cla||""),cl(f.pos||""),+f.niv||1,pv||10,pe||5,v,m,ab,20,pf]);if(!team)team=cl(f.esc||f.clu||"")}});
+return{L,team:team||"Meu elenco"}}
+function evo(p,k){const L=[20,30,40,50,60],c=L.indexOf(p.d||20);if(p.m[k]<11||c>=4)return false;p.d=L[c+1];p.m[k]=1;lg(`${p.n} evoluiu para d${p.d}! ${AT[k]} reiniciou para +1`);return true}
+const persist=()=>{push();SV[S.team]=S;try{localStorage.setItem("bulls2",JSON.stringify(S));localStorage.setItem("bullsTeams",JSON.stringify(SV))}catch(e){}};
+document.addEventListener("input",e=>{const d=e.target.dataset.ab;if(!d)return;const[i,j,f]=d.split(".");S.p[i].ab[j][f]=f=="2"?Math.max(0,+e.target.value||0):e.target.value.replace(/[<>&"]/g,"");persist()});
+document.addEventListener("input",e=>{const k=e.target.dataset.in;if(k)V[k]=Math.max(0,+e.target.value||0)});
+let DB=null,ON=false,RO=false,cid=Math.random().toString(36).slice(2),last="",tm=null,pend=null,U1=null;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gdoc=()=>DB.doc("game/state"),busy=()=>/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||""),O=x=>JSON.stringify(x);
+const isDef=()=>!S.log.length&&O(S.p.map(q=>q.n))==O(R.map(r=>r[0]));
+function mg(b,l,r){const o=JSON.parse(O(r)),bm=new Map(b.p.map(q=>[q.n,O(q)])),rm=new Map(r.p.map(q=>[q.n,O(q)]));
+l.p.forEach(q=>{const j=O(q),bj=bm.get(q.n),ri=o.p.findIndex(z=>z.n==q.n);if(j===bj)return;if(ri<0){if(bj===undefined)o.p.push(JSON.parse(j))}else if(rm.get(q.n)===bj)o.p[ri]=JSON.parse(j)});
+b.p.forEach(q=>{if(!l.p.some(z=>z.n==q.n)&&rm.get(q.n)===bm.get(q.n)){const i=o.p.findIndex(z=>z.n==q.n);if(i>=0)o.p.splice(i,1)}});
+["set","round","team"].forEach(k=>{if(O(l[k])!==O(b[k])&&O(r[k])===O(b[k]))o[k]=l[k]});
+["log","rl"].forEach(k=>{const bb=new Set((b[k]||[]).map(O)),nw=(l[k]||[]).filter(x=>!bb.has(O(x)));if(nw.length)o[k]=[...nw,...(o[k]||[])].slice(0,k=="log"?100:15)});return o}
+function push(){if(!DB||!ON)return;if(O(S)===last)return;clearTimeout(tm);tm=setTimeout(flush,150)}
+async function flush(){let mgd=false;try{const sn=await gdoc().get();if(sn.exists){const d=sn.data();if(d.s!==last&&d.by!==cid){try{S=mg(JSON.parse(last||d.s),S,JSON.parse(d.s));mgd=true}catch(e){}}}
+const s=O(S);if(s===last)return;last=s;await gdoc().set({s,by:cid,t:Date.now()});RO=false;if(mgd)render()}
+catch(e){if(!RO)toast("Sem permissão para editar: você só visualiza o jogo ao vivo.");RO=true;try{const sn=await gdoc().get();if(sn.exists)applyRemote(sn.data().s)}catch(x){}render()}}
+function applyRemote(str){if(busy()){pend=str;return}pend=null;let n;try{n=JSON.parse(str)}catch(e){return}if(!n||!n.p)return;
+if(last&&O(S)!==last){try{n=mg(JSON.parse(last),S,n)}catch(e){}}
+if(n.p.length!=S.p.length)Object.values(sel).forEach(x=>x.clear());
+const o=(S.rl||[])[0],nr=(n.rl||[])[0];if(nr&&O(nr)!=O(o))toast(`🎲 ${nr.n}: ${nr.tot}`);last=str;S=n;H=[];render()}
+document.addEventListener("focusout",()=>{if(pend)setTimeout(()=>{if(pend&&!busy())applyRemote(pend)},80)});
+function mpOn(){if(ON||!DB)return;ON=true;if(!last)last=O(S);U1=gdoc().onSnapshot(sn=>{if(!sn.exists)return;const d=sn.data();if(!d||d.by===cid||d.s===last)return;applyRemote(d.s)},e=>toast("Sala: "+(e.message||e.code||"erro")))}
+async function mpInit(){try{const sn=await gdoc().get();if(sn.exists)applyRemote(sn.data().s);else if(!isDef()){last=O(S);try{await gdoc().set({s:last,by:cid,t:Date.now()})}catch(e){RO=true}}}catch(e){toast("Sala indisponível: "+(e.message||e.code||""))}mpOn();render()}
+async function mpSend(){if(!DB)return;try{last=O(S);await gdoc().set({s:last,by:cid,t:Date.now()});RO=false;toast("Seu jogo foi publicado na sala.")}catch(e){RO=true;toast("Sem permissão para publicar.")}render()}
+const mpPanel=()=>`<div class="pn"><h2>Multiplayer</h2>${!DB?"<small>Indisponível aqui. Abra o link pelo Claude, logado, para ver o jogo ao vivo.</small>":`<div class="av">${RO?"👀 Você está só visualizando. As mudanças dos outros aparecem aqui ao vivo.":"🟢 Sala ao vivo: quem abrir este link vê tudo em tempo real. Quem tiver permissão para editar também pode mexer."}</div><small>Para mais pessoas entrarem, use Compartilhar e envie o link. Para elas também editarem, dê permissão de edição.</small><div class="act"><button data-a="mps">Publicar meu jogo na sala</button></div>`}</div>`;
+document.addEventListener("click",e=>{
+const b=e.target.closest("[data-a]");if(!b)return;
+const a=b.dataset.a,i=+b.dataset.i,w=b.dataset.w,k=b.dataset.k,p=S.p[i];
+if(a=="tab"){tab=k;return render()}
+if(a=="sel"){sel[w].has(i)?sel[w].delete(i):sel[w].add(i);return render()}
+if(a=="clr"){sel[w].clear();return render()}
+if(a=="all"){(w=="r"?elig():idx(F[w]||F.d)).forEach(x=>sel[w].add(x));return render()}
+if(a=="flt"){F[w]=k;sel[w]&&sel[w].clear();return render()}
+if(a=="pft"){RD.pfs=RD.pfs.includes(k)?RD.pfs.filter(x=>x!=k):[...RD.pfs,k];return render()}
+if(a=="att"){const n=+k;RD.ats=RD.ats.includes(n)?RD.ats.filter(x=>x!=n):[...RD.ats,n];return render()}
+if(a=="pfc"){RD.pfs=[];RD.ats=[];return render()}
+if(a=="md"){RD.md=k;return render()}
+if(a=="pe"){RD.pe=!RD.pe;return render()}
+if(a=="sorte"){RD.sorte=!RD.sorte;return render()}
+if(a=="rtg"){RD.ab[k]=!RD.ab[k];return render()}
+if(a=="rna"){RD.na=RD.na==+k?-1:+k;return render()}
+if(a=="mps"){if(!b.dataset.c){const o=b.textContent;b.dataset.c=1;b.textContent="Toque de novo: isso substitui o jogo da sala";setTimeout(()=>{b.dataset.c="";b.textContent=o},3500);return}return mpSend()}
+if(a=="undo"){if(!H.length)return toast("Nada para desfazer");S=JSON.parse(H.pop());return render()}
+if(a=="reset"){if(!b.dataset.c){const o=b.textContent;b.dataset.c=1;b.textContent="Toque de novo para confirmar";return setTimeout(()=>{b.dataset.c="";b.textContent=o},3000)}save();RD.ab={};RD.na=-1;toast("Jogo reiniciado");S.round=1;S.set=1;S.log=[];S.rl=[];S.p.forEach((q,i)=>Object.assign(q,{pv:q.pvM,pe:q.peM,court:i<6,rest:null,u:{c:0,m:0,l:0,t:0},s:{atq:0,blq:0,def:0,lev:0}}));Object.values(sel).forEach(s=>s.clear());return render()}
+if(a=="rmv"&&!b.dataset.c){b.dataset.c=1;b.textContent="Remover?";return setTimeout(()=>{b.dataset.c="";b.textContent="✕"},3000)}
+save();
+const bad=m=>{H.pop();toast(m);return 1};
+if(a=="bulk"){let n=0;S.p.forEach(q=>q.ab.forEach(x=>{if(!x[2]){x[2]=V.bulk;n++}}));if(!n)return bad("Nenhuma habilidade com 0 PE");lg(`${n} habilidades ajustadas para ${V.bulk} PE`)}
+if(a=="add"){const r=parse(T);if(!r.L.length)return bad("Não encontrei jogadores. Use o modelo com FICHA DE JOGADOR, IDENTIDADE, ATRIBUTOS, STATUS e HABILIDADES");if(!S.p.length)S.team=r.team;const nw=mk(r.L,S.team).p;nw.forEach(q=>q.m.forEach((x,k)=>{while(q.m[k]>=11&&evo(q,k));}));let ad=0,up=0;nw.forEach(q=>{const o=S.p.findIndex(z=>z.n==q.n);if(o>=0){q.court=S.p[o].court;S.p[o]=q;up++}else{q.court=idx("q").length<6;S.p.push(q);ad++}});T="";lg(`Elenco: ${ad} adicionado(s)${up?", "+up+" atualizado(s)":""}`);toast(`${ad} adicionado(s)${up?", "+up+" atualizado(s)":""} · elenco com ${S.p.length}`)}
+if(a=="rmv"){const n=S.p[i].n;S.p.splice(i,1);Object.values(sel).forEach(s=>s.clear());RD.ab={};RD.na=-1;lg(`${n} removido do elenco`);toast(`${n} removido`)}
+if(a=="clr2"){T="";H.pop();return render()}
+if(a=="paste"){H.pop();navigator.clipboard.readText().then(x=>{T=x;render()}).catch(()=>toast("Não deu para colar automaticamente: cole na caixa"));return}
+if(a=="imp"){const r=parse(T);if(!r.L.length)return bad("Não encontrei jogadores. Use o modelo com FICHA DE JOGADOR, IDENTIDADE, ATRIBUTOS, STATUS e HABILIDADES");S=mk(r.L,r.team);S.p.forEach(p=>p.m.forEach((x,k)=>{while(p.m[k]>=11&&evo(p,k));}));Object.values(sel).forEach(s=>s.clear());RD.ab={};RD.na=-1;T="";tab="j";lg(`Elenco ${r.team} importado (${r.L.length} jogadores)`);toast(`${r.team}: ${r.L.length} jogadores importados`)}
+if(a=="load"){S=JSON.parse(JSON.stringify(SV[k]));Object.values(sel).forEach(s=>s.clear());RD.ab={};RD.na=-1;tab="j"}
+if(a=="del"){if(k==S.team)return bad("Elenco em uso: carregue outro antes de excluir");delete SV[k]}
+if(a=="deft"){S=fresh();Object.values(sel).forEach(s=>s.clear());tab="j"}
+if(a=="adj"){const o=p[k],n=Math.max(0,Math.min(p[k+"M"],o+ +b.dataset.s*(V.amt||1)));p[k]=n;lg(`${p.n} ${k.toUpperCase()} ${o}→${n}`)}
+if(a=="use"){const x=p.ab[+b.dataset.j];if(p.rest)return bad(p.n+" está descansando");if(!p.court)return bad(p.n+" está no banco");if(p.pe<x[2])return bad("PE insuficiente");p.pe-=x[2];lg(`${p.n} usou ${x[0]} (−${x[2]} PE, resta ${p.pe})`)}
+if(a=="st"){p.s[k]++;lg(`${p.n}: +1 ${k.toUpperCase()}`)}
+if(a=="mod"){p.m[k]++;if(evo(p,k))toast(`${p.n} evoluiu para d${p.d}! ${AT[k]} voltou para +1`);else lg(`${p.n}: ${AT[k]} agora ${sg(p.m[k])}`)}
+if(a=="cancel"){p.rest=null;lg(`${p.n} cancelou o descanso`)}
+if(a=="toBench"){const l=[...sel.e].filter(x=>S.p[x].court);if(!l.length)return bad("Marque jogadores da quadra");l.forEach(x=>S.p[x].court=false);lg("Foram ao banco: "+l.map(x=>S.p[x].n).join(", "));sel.e.clear()}
+if(a=="toCourt"){const l=[...sel.e].filter(x=>!S.p[x].court&&!S.p[x].rest);if(!l.length)return bad("Marque jogadores do banco (que não estejam descansando)");if(idx("q").length+l.length>6)return bad("Só cabem 6 em quadra: use Trocar");l.forEach(x=>S.p[x].court=true);lg("Entraram em quadra: "+l.map(x=>S.p[x].n).join(", "));sel.e.clear()}
+if(a=="swap"){const o=[...sel.e].filter(x=>S.p[x].court),n=[...sel.e].filter(x=>!S.p[x].court);if(!o.length||o.length!=n.length)return bad("Marque o mesmo número na quadra e no banco");if(n.some(x=>S.p[x].rest))return bad("Há jogador descansando entre os do banco");o.forEach(x=>S.p[x].court=false);n.forEach(x=>S.p[x].court=true);lg(`Troca: saem ${o.map(x=>S.p[x].n)} · entram ${n.map(x=>S.p[x].n)}`);sel.e.clear()}
+if(a=="rest"){if(!sel.r.size)return bad("Marque jogadores");const t=b.dataset.t,ok=[],no=[];
+sel.r.forEach(x=>{const q=S.p[x],imm=t=="t";
+if(q.rest)return no.push(q.n+" (já descansando)");
+if(!imm&&q.court)return no.push(q.n+" (em quadra)");
+if((q.u[t]||0)>=LIM[t])return no.push(q.n+" (limite do set)");
+q.u[t]=(q.u[t]||0)+1;
+const pv=t=="c"?V.dv*V.pv:t=="m"?Math.floor(q.pvM/3):t=="l"?Math.ceil(q.pvM/2):Math.ceil(q.pvM/4),pe=t=="c"?0:t=="m"?Math.floor(q.peM/3):t=="l"?Math.ceil(q.peM/2):Math.ceil(q.peM/4);
+if(imm){q.pv=Math.min(q.pvM,q.pv+pv);q.pe=Math.min(q.peM,q.pe+pe)}else q.rest={t,left:TURN[t],pv,pe};ok.push(q.n)});
+if(ok.length)lg(`Descanso ${NM[t]}: ${ok.join(", ")}`);else H.pop();
+if(no.length)toast("Não puderam: "+no.join(", "));sel.r.clear()}
+if(a=="next"){S.round++;const d=[];S.p.forEach(q=>{if(!q.rest)return;if(--q.rest.left<=0){const g=Math.min(q.pvM-q.pv,q.rest.pv),h=Math.min(q.peM-q.pe,q.rest.pe);q.pv+=g;q.pe+=h;q.rest=null;d.push(`${q.n} (+${g} PV, +${h} PE)`)}});
+lg("Início do round "+S.round+(d.length?" · descanso terminou: "+d.join(", "):""));if(d.length)toast("Descanso terminou: "+d.map(x=>x.split(" (")[0]).join(", "))}
+if(a=="set"){S.set++;S.round=1;S.p.forEach(q=>{q.u={c:0,m:0,l:0,t:0};q.pv=Math.min(q.pvM,q.pv+Math.floor(q.pvM/3)+V.pv);q.pe=Math.min(q.peM,q.pe+Math.floor(q.peM/3))});lg("Novo set · Intervalo entre sets: +1/3 PE e PV e +1 DV para todos (limites de descanso zerados)")}
+if(a=="roll"){const ps=[...sel.x].filter(x=>idx(F.x).includes(x));if(!ps.length)return bad("Selecione jogadores");const lb=lab();
+const out=ps.map(x=>{const q=S.p[x];let bonus=0,adv=0,cost=0;const nt=[];
+q.ab.forEach((h,j)=>{if(!RD.ab[x+"."+j])return;const b=bon(h,RD.pfs);if(!b){nt.push(h[0]+": não se aplica a "+lb);return}if(RD.pe&&q.pe-cost<h[2]){nt.push(h[0]+": sem PE");return}cost+=h[2];bonus+=b.b;if(b.v)adv=1});
+const mode=Math.max(RD.sorte?0:-1,(RD.md=="v"||adv?1:0)-(RD.md=="d"?1:0)),rd=q.d||20,r1=dn(rd),r2=mode?dn(rd):0,ex=RD.sorte?[dn(rd),dn(rd)]:[],u=RD.sorte?Math.max(r1,r2,...ex):mode>0?Math.max(r1,r2):mode<0?Math.min(r1,r2):r1,pb=cur(q),mod=pb.v,parts=[...RD.pfs.map(n=>{const z=pfBon(q,n);return n+" "+sg(z.v)+(z.tr?"":" sem treino")}),...RD.ats.map(k=>AT[k]+" "+sg(q.m[k]))].join(", "),tot=u+mod+bonus+V.x;
+if(RD.pe)q.pe-=cost;let pc=0;if(RD.na>=0){const n=NA[RD.na];if(q.pv>=n[1]){q.pv-=n[1];pc=n[1]}else nt.push(n[0]+": sem PV")}
+const t=`d${rd}: ${RD.sorte||mode?[r1,...(mode?[r2]:[]),...ex].join(", ")+" → "+u:u} ${mod||parts?" "+sg(mod)+(parts?" ("+parts+")":""):""}${bonus?" "+sg(bonus)+" habilidade":""}${V.x?" "+sg(V.x)+" extra":""}${mode>0?" · vantagem":mode<0?" · desvantagem":""}${RD.sorte?" · 🍀 sorte":""}${cost&&RD.pe?" · −"+cost+" PE":""}${pc?" · "+NA[RD.na][0]+" −"+pc+" PV":""}${nt.length?" · "+nt.join("; "):""}`;
+lg(`🎲 ${q.n} rolou ${lb}: ${tot} (${t})`);return{n:q.n,tot,t,n20:u==rd,n1:u==1}});
+S.rl=[...out,...(S.rl||[])].slice(0,15);RD.ab={};RD.na=-1}
+render()});
+if(window.claude&&claude.use)claude.use("db").then(d=>{DB=d;if(d)mpInit()}).catch(()=>{});
+render();
+</script></body></html>
